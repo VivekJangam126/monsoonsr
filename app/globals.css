@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-2: #eaf0f7;
+  --ink: #0b1f3a;
+  --ink-2: #47597a;
+  --line: #d3dce9;
+  --accent: #1a66c9;
+  --accent-ink: #ffffff;
+  --accent-soft: #e2eefc;
+  --leaf: #23792f;
+  --leaf-soft: #e3f3e5;
+  --banner: #0b1f3a;
+  --banner-ink: #ffffff;
+  --watch: #8a5300;
+  --watch-bg: #fff8e6;
+  --warning: #7a4700;
+  --warning-bg: #ffd98a;
+  --severe: #ffffff;
+  --severe-bg: #b3151f;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #07111e;
+  --surface: #0e1b2e;
+  --surface-2: #16273e;
+  --ink: #e8f0fa;
+  --ink-2: #a3b5cc;
+  --line: #263a54;
+  --accent: #62abff;
+  --accent-ink: #06121f;
+  --accent-soft: #14304f;
+  --leaf: #63cf72;
+  --leaf-soft: #12301a;
+  --banner: #1b4f96;
+  --banner-ink: #ffffff;
+  --watch: #ffc861;
+  --watch-bg: #2c2209;
+  --warning: #1f1400;
+  --warning-bg: #f2ad2e;
+  --severe: #ffffff;
+  --severe-bg: #c9303a;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-leaf: var(--leaf);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-banner: var(--banner);
+  --color-banner-ink: var(--banner-ink);
+  --color-watch: var(--watch);
+  --color-watch-bg: var(--watch-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-severe: var(--severe);
+  --color-severe-bg: var(--severe-bg);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+input[type="range"] {
+  accent-color: var(--accent);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pipeline connectors: dots flow left to right (top to bottom on phones). */
+.flow {
+  position: relative;
+  overflow: hidden;
+}
+.flow::before {
+  content: "";
+  position: absolute;
+  background: var(--line);
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+}
+.flow-dot {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 9999px;
+  background: var(--accent);
+  animation: flow-y 1.8s linear infinite;
+}
+@keyframes flow-y {
+  from { transform: translateY(0); opacity: 0; }
+  15%, 85% { opacity: 1; }
+  to { transform: translateY(40px); opacity: 0; }
+}
+@keyframes flow-x {
+  from { transform: translateX(0); opacity: 0; }
+  15%, 85% { opacity: 1; }
+  to { transform: translateX(48px); opacity: 0; }
+}
+@media (min-width: 64rem) {
+  .flow::before {
+    left: 0;
+    right: 0;
+    top: 50%;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    transform: translateY(-50%);
+  }
+  .flow-dot {
+    left: 0;
+    top: 50%;
+    animation-name: flow-x;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .flow-dot {
+    animation: none;
+    opacity: 0;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
